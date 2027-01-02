@@ -75,7 +75,18 @@ def main() -> None:
             FROM cars
             """
         ).fetchall()
-        car_map = {r[1:]: r[0] for r in car_rows}
+        car_map = {
+            (
+                str(brand),
+                str(model),
+                str(variant),
+                int(year),
+                str(fuel_type),
+                str(transmission),
+                float(engine_cc),
+            ): car_id
+            for car_id, brand, model, variant, year, fuel_type, transmission, engine_cc in car_rows
+        }
 
         # 3. Listings
         listing_records = []
